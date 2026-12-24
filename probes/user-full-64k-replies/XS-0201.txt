@@ -1,0 +1,83 @@
+## 杀掉 Python 进程
+
+### 1. 先找到 PID
+
+```bash
+# 按进程名（最常用）
+pgrep -af python
+pgrep -af python3
+
+# 按命令行关键字（脚本名、模块名）
+pgrep -af "my_script.py"
+pgrep -af "uvicorn"
+
+# 按端口反查（Linux）
+ss -ltnp | grep :8000
+lsof -i :8000
+
+# 完整列表
+ps -eo pid,ppid,user,stat,etime,cmd | grep -i python | grep -v grep
+```
+
+`pgrep -af` 输出格式：`PID 完整命令行`。记下目标 PID。
+
+### 2. 发送信号
+
+```bash
+# 优雅终止（SIGTERM，默认）——让进程跑 finally / atexit / 清理
+kill 12345
+
+# 强制杀死（SIGKILL）——不可捕获，立即终止，无清理
+kill -9 12345
+
+# 按名字批量杀（会匹配所有 python 进程，慎用）
+pkill -f "my_script.py"
+pkill -9 -f "my_script.py"
+
+# 杀整个进程组（父进程 + 子进程一起）
+kill -TERM -12345      # 负号 = 进程组 ID
+```
+
+### 3. 确认已死
+
+```bash
+ps -p 12345 -o pid,stat,cmd
+# 无输出 = 已终止；STAT 为 Z = 僵尸进程（父进程未回收，需处理父进程）
+```
+
+### 4. 常见失败分支
+
+| 现象 | 原因 | 处理 |
+|---|---|---|
+| `kill` 后进程还在 | 进程捕获了 SIGTERM 或卡在不可中断 IO | 用 `kill -9 PID` |
+| `kill -9` 也杀不掉 | 处于 `D` 状态（不可中断睡眠，等磁盘/网络 IO） | 只能等 IO 返回或重启；`ps -o stat` 确认 |
+| `Operation not permitted` | 进程属于其他用户 | `sudo kill PID` |
+| 僵尸进程 `Z` | 父进程没 `wait()` | 杀父进程，或让父进程回收 |
+| 端口仍被占用 | 子进程/worker 还在 | `pkill -f` 按命令行清，或 `fuser -k 8000/tcp` |
+| 杀完自动重启 | 有 supervisor / systemd / 守护脚本 | 先停服务：`systemctl stop xxx`，再杀 |
+
+### 5. 跨平台
+
+**Windows（PowerShell）**
+```powershell
+Get-Process python* | Select-Object Id,ProcessName,Path
+Stop-Process -Id 12345            # 优雅
+Stop-Process -Id 12345 -Force     # 强制
+taskkill /PID 12345 /F            # cmd 下强制
+taskkill /IM python.exe /F        # 按映像名全杀
+```
+
+**macOS**：与 Linux 相同，`pgrep -af python`、`kill`、`lsof -i :8000` 均可用。
+
+### 6. 从 Python 内部杀
+
+```python
+import os, signal
+os.kill(12345, signal.SIGTERM)   # 或 signal.SIGKILL
+```
+
+### 7. 一条命令搞定（按脚本名）
+
+```bash
+pkill -f "my_script.py" && sleep 1 && pgrep -af "my_script.py" || echo "已终止"
+```

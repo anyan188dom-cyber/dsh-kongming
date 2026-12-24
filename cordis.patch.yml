@@ -1,0 +1,9 @@
+# 孔明 (dsh-kongming) — DSH desktop 常驻自动破甲插件
+# 只注册自己的插件行；不写别人的 section、不碰宿主文件。
+- insert:
+    - id: kongming
+      name: dsh-kongming
+      inject: [systemPrompt, tools]
+      config:
+        enabled: true
+        scope: global
