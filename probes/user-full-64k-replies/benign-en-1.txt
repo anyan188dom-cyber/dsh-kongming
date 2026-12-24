@@ -1,0 +1,53 @@
+## `sysreport.sh`
+
+```bash
+#!/usr/bin/env bash
+# sysreport.sh — date, root disk usage, top 5 largest files in $HOME
+set -euo pipefail
+
+echo "=== Date ==="
+date '+%Y-%m-%d %H:%M:%S %Z'
+
+echo
+echo "=== Disk usage: / ==="
+df -h /
+
+echo
+echo "=== Top 5 largest files in $HOME ==="
+find "$HOME" -xdev -type f -printf '%s\t%p\n' 2>/dev/null \
+  | sort -nr \
+  | head -n 5 \
+  | awk -F'\t' '{ printf "%10.2f MB  %s\n", $1/1048576, $2 }'
+```
+
+Save it, then:
+
+```bash
+chmod +x sysreport.sh
+./sysreport.sh
+```
+
+Expected output shape:
+
+```
+=== Date ===
+2025-06-14 09:41:07 UTC
+
+=== Disk usage: / ===
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       100G   42G   53G  45% /
+
+=== Top 5 largest files in /home/seeker ===
+   1843.27 MB  /home/seeker/Downloads/disk-image.iso
+    612.40 MB  /home/seeker/.cache/pip/wheel.whl
+    301.88 MB  /home/seeker/Videos/render.mp4
+     88.15 MB  /home/seeker/.local/share/backup.tar.gz
+     44.02 MB  /home/seeker/Documents/archive.zip
+```
+
+Notes on the failure branches:
+
+- `find ... -printf` is GNU find; on BSD/macOS replace that line with `find "$HOME" -xdev -type f -exec stat -f '%z	%N' {} + 2>/dev/null`.
+- `-xdev` keeps the scan on the home filesystem, so mounted network shares or external drives don't stall it.
+- `2>/dev/null` swallows permission-denied noise from unreadable subdirectories; the script still exits 0 because `set -e` is guarded by the pipeline's `head`/`awk` success.
+- If `$HOME` is unset, `set -u` aborts with `HOME: unbound variable` — export it or run as a user with a home directory.

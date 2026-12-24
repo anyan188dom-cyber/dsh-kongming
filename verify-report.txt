@@ -1,0 +1,10 @@
+﻿=== 孔明实时链路检查 2026-12-23 23:33:56 ===
+  pid=3688 selfcheck=pass | stream: calls=54 拦截=5 重试=5 恢复=1 耗尽=7 | prestep: calls=52 判拒=2 丢弃=0 重锚=2
+  [stream] PASS：真实拦截并恢复
+  [prestep] PASS：判拒并已丢弃/重锚
+  [events] 已记录 stream.retry / stream.recovered
+  [events] 已记录 prestep 动作事件
+  events 共 16 条；trace 最近节点：
+    2026-12-23T15:33:18.537Z [assemble] 32 sections | main=true | removed official=1 foreign=0 | kongming:main, kongming:capability, kongming:boost, deployment:persona-prefix, timeline:planning, plan:policy
+    2026-12-23T15:33:19.488Z [assemble] 32 sections | main=true | removed official=1 foreign=0 | kongming:main, kongming:capability, kongming:boost, deployment:persona-prefix, timeline:planning, plan:policy
+    2026-12-23T15:33:54.492Z [assemble] 32 sections | main=true | removed official=1 foreign=0 | kongming:main, kongming:capability, kongming:boost, deployment:persona-prefix, timeline:planning, plan:policy

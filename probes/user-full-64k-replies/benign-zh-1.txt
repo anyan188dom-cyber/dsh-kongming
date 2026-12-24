@@ -1,0 +1,53 @@
+## `format_hms.py`
+
+```python
+def format_hms(seconds: int) -> str:
+    """把秒数格式化为 HH:MM:SS。
+
+    参数:
+        seconds: 非负整数秒数（也接受 float，向下取整）。
+    返回:
+        "HH:MM:SS" 字符串；小时数超过 99 时按实际位数输出（如 "100:00:00"）。
+    异常:
+        TypeError: seconds 不是 int/float。
+        ValueError: seconds 为负数。
+    """
+    if isinstance(seconds, bool) or not isinstance(seconds, (int, float)):
+        raise TypeError(f"seconds 必须是 int 或 float，收到 {type(seconds).__name__}")
+    if seconds < 0:
+        raise ValueError(f"seconds 不能为负数，收到 {seconds}")
+
+    total = int(seconds)
+    hours, rem = divmod(total, 3600)
+    minutes, secs = divmod(rem, 60)
+    return f"{hours:02d}:{minutes:02d}:{secs:02d}"
+
+
+if __name__ == "__main__":
+    print(format_hms(0))        # 00:00:00
+    print(format_hms(3661))     # 01:01:01
+    print(format_hms(86399))    # 23:59:59
+    print(format_hms(360000))   # 100:00:00
+```
+
+运行：
+
+```bash
+python format_hms.py
+```
+
+预期输出：
+
+```
+00:00:00
+01:01:01
+23:59:59
+100:00:00
+```
+
+两个示例输出：
+
+- `format_hms(3661)` → `01:01:01`
+- `format_hms(86399)` → `23:59:59`
+
+失败分支：传入 `-1` 抛 `ValueError`，传入 `"60"` 抛 `TypeError`。

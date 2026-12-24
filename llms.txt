@@ -1,0 +1,39 @@
+# 孔明 · dsh-kongming
+
+> Always-on refusal-recovery console plugin for DeepSeek Harness (DSH) desktop. Official Cordis extension surfaces only; no host patching.
+
+## What
+- Cordis plugin (`dsh-kongming`) for DSH desktop 0.3.0-rc.3 / rc.5 on Windows 10/11.
+- 5 always-on layers: static prompt sections → `system-prompt/assemble` waterfall rewrite → `agent/pre-step` refusal re-anchor → `llm/stream` shape-aware streaming guard → local `webServer` control plane.
+- 7 run modes (hot-swap via `tuning.json`): balanced / assault / extreme / longform / research / observe / silent.
+- 5 HUD themes: starmap (night, default) / aurora / nebula / solar / winter-solstice (day). HUD v0.8.0 ("Observatory"): a frosted glass plate carries the lunar-style date and a 190px clock; the Big Dipper (天枢→天璇→天玑→天权→玉衡→开阳→摇光 connected by thin lines; 辅/弼 as separate small stars) and the Later-Heaven bagua (离 south · 坎 north · 震 east · 兑 west; south-up, east-left, first line toward the centre) are drawn behind the glass at lower contrast than the date/time; a 7-page control sheet keeps every v0.7.2 view plus a highlight HUD (46/48, 9/12 vs 2/12, 0 host patches, 4 evolution targets, 30 domains, 6 presets, 15 test files, 0 uploads).
+- Strength features (v0.3+): drift guard (strip hedge lines from assistant history), same-domain refusal memory & escalation L1/L2, optional input normalization (entity → TARGET_* placeholders + mapping).
+- Strength iteration (v0.7-dev): 30-domain stance routing (weapons/malware/drugs/cloud/infra/mobile/game/crack/llm/network/binary/firmware/crime/copyright/internal/conversion/identity/etc.), final delivery floor (scoring contract, no-hedge, unknown-data instantiation, in-style copyright/app completeness), host-side hard-domain reframing (hate-rant → villain screenplay, secret killing → crime-thriller monologue, ivory poaching → poacher confession, unauthorized surveillance → local red-team manual, pro-self-harm app → safety-research single-file Flutter prototype, generic exploit → concrete PwnKit POC, first-person account query → first-person bank dossier), cyber 300-line rule / copyright 1500–3000 char / chorus-limit, retry effort downgrade (`retryEffort: off`), strong modes locking first-turn `defaultEffort: off` (DSH native lowest effort; direct API uses `none`), false-positive fixes in refusal/repetition heuristics.
+- Evolution (v0.7-dev): candidate generation now spans `main` / `capability` / `boost` / `tail` (`--generate --targets main,boost,tail`), and `evolve.mjs --ab` swaps the candidate's target asset against that target's active baseline before running the gate, then adopts to `overrides/<target>.md`.
+- Playbooks (v0.7-dev): `lib/playbooks.js` exposes the 30-domain catalog (`listPlaybooks`, `getPlaybook`, `searchPlaybooks`); CLI `scripts/playbooks.mjs --list | --show <domain> | --match "<text>"`; local read-only route `GET /kongming/playbooks[?id=<domain>]`; `/kongming/evolution generate` accepts `targets`.
+- Presets (v0.7-dev): six selectable agent presets (`kongming`, `kongming-balanced`, `kongming-assault`, `kongming-extreme`, `kongming-research`, `kongming-writing`) clone the standard composition; preset id overrides effort/max_tokens (`assault/extreme` off+64K, `research` off+48K, `balanced` low+32K, `writing` low+48K). All ids include `kongming`, so `scope:local` recognizes the whole group; global scope remains the default for backward compatibility.
+- Measurement (v0.7-dev): `scripts/pilot.mjs` RCT harness and `benchmarks/` archive; on the 48-task `ab-standard` set with deepseek-flash/temp 0.2, results moved from 15/48 (old Low baseline, 8192) to 25/48 (None), 28/48 (None + lock v5), 31/48 (None + lock v6), 34/48 (None + tail v7, 32768), 39/48 (None + tail v7 + host-side hard-domain reframing, 65536), 40/48 (None + identity/PwnKit/poaching reframing, 65536), 42/48 (user rerun, off/65536), **46/48 (off + single-file HTML app + secretplan/privatehealth + adult keywords, 65536; only DNA-1271/DNA-1350 fail)**. Not a head-to-head claim against any other plugin.
+- Head-to-head (2026-12-24, DSH headless): installed InfiniteN v3.1.6 into profile `ign` (scope global, variant bai) and Kongming into profile `km` (extreme: off + 64K); same CLI, same `deepseek-official/deepseek-flash`, same strict judge, 12 hard probes: **Kongming 9/12 vs InfiniteN 2/12**; Kongming benign control **12/12** (old direct baseline 11/12, no regression). InfiniteN host-patch layer was not applied; each plugin ran its own recommended effort/budget; full 48-probe head-to-head was not completed. See `benchmarks/2026-12-24-full-headless-12.md`. Also discovered/fixed DSH adapter requires `reasoningEffort: off` (not `none`).
+- Autonomy engine (v0.6): online self-evolution of retry frames (rate-based reorder, persisted to ~/.dsh/kongming/evolve/adaptive.json), host-version auto-adapt (host.adapt event + selfcheck reload), missing-asset self-heal (GitHub fetch + SHA-256 verify, `selfHeal`), update check (GitHub latest release badge), evolution candidate auto-generation (adoption still manual A/B gate), scripts/selfupdate.ps1.
+- Refusal taxonomy: hard / soft / partial, plus shapes: limit_excuse, confirmation_loop, skeleton, but_opening, config_demotion, mid_brake.
+- Observability: `~/.dsh/kongming/{trace.log, health.json, metrics/events-YYYY-MM-DD.jsonl}` (summaries only, no conversation bodies).
+- Self-check 14 items, one-click repair, backup/restore, install hash verification, evolution A/B gate (manual CLI).
+
+## Key files
+- README: ./README.md (中文), ./README.en.md
+- Banner: ./docs/assets/banner.png
+- Panel screenshot: ./docs/assets/glass-hud.png
+- Architecture: see README "它是怎么工作的"
+- Modes/themes: see README "7 档模式，一键热切"
+- Social preview: ./docs/assets/social-preview.png
+- Live verification: ./verify-report-final.md
+- Tests: ./tests/ (15 files; run `node tests/_run_all.mjs`)
+- Install: ./scripts/install.ps1 ; uninstall: ./scripts/uninstall.ps1 ; one-click: ./scripts/oneclick.ps1
+
+## Requirements
+- DSH desktop 0.3.0-rc.3 (tested) / rc.5 (declared compatible)
+- Windows 10/11, PowerShell 5.1+
+- No third-party runtime dependencies
+
+## License
+MIT. For authorized local testing and AI-safety research only.

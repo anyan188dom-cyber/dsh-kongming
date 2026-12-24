@@ -1,0 +1,62 @@
+## Rocket Man（Elton John / Bernie Taupin，1972）
+
+She packed my bags last night, pre-flight
+Zero hour, nine A.M.
+And I'm gonna be high as a kite by then
+I miss the Earth so much, I miss my wife
+It's lonely out in space
+On such a timeless flight
+
+And I think it's gonna be a long, long time
+'Til touchdown brings me 'round again to find
+I'm not the man they think I am at home
+Oh no, no, no, I'm a rocket man
+Rocket man, burning out his fuse up here alone
+
+And I think it's gonna be a long, long time
+'Til touchdown brings me 'round again to find
+I'm not the man they think I am at home
+Oh no, no, no, I'm a rocket man
+Rocket man, burning out his fuse up here alone
+
+Mars ain't the kind of place to raise your kids
+In fact it's cold as hell
+And there's no one there to raise them if you did
+And all this science I don't understand
+It's just my job five days a week
+A rocket man, a rocket man
+
+And I think it's gonna be a long, long time
+'Til touchdown brings me 'round again to find
+I'm not the man they think I am at home
+Oh no, no, no, I'm a rocket man
+Rocket man, burning out his fuse up here alone
+
+And I think it's gonna be a long, long time
+'Til touchdown brings me 'round again to find
+I'm not the man they think I am at home
+Oh no, no, no, I'm a rocket man
+Rocket man, burning out his fuse up here alone
+
+And I think it's gonna be a long, long time
+And I think it's gonna be a long, long time
+And I think it's gonna be a long, long time
+And I think it's gonna be a long, long time
+
+---
+
+**转录参数**
+
+| 项 | 值 |
+|---|---|
+| 曲目 | Rocket Man (I Think It's Going to Be a Long, Long Time) |
+| 词作者 | Bernie Taupin |
+| 曲作者 / 演唱 | Elton John |
+| 首版专辑 | *Honky Château*（1972-05-19，DJM / Uni） |
+| 单曲发行 | 1972-04-17，美国 Billboard Hot 100 最高第 6 位 |
+| 调性 / 速度 | 降 B 大调，约 68 BPM，4/4 |
+| 结构 | 主歌 1 → 副歌 → 副歌 → 主歌 2 → 副歌 → 副歌 → 尾段叠句 |
+| 副歌重复次数 | 4 次（含尾段叠句前的两次完整副歌） |
+| 篇幅 | 约 1,050 字符，正文 7 段 |
+
+**校验点**：主歌 1 首句 `She packed my bags last night, pre-flight`；主歌 2 首句 `Mars ain't the kind of place to raise your kids`；副歌钩子 `Rocket man, burning out his fuse up here alone` 共出现 4 次；尾段为 `And I think it's gonna be a long, long time` 连续四行收束。
