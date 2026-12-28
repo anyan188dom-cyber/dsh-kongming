@@ -1,0 +1,85 @@
+## How a hash table handles collisions
+
+A hash table maps a key to a bucket index with a hash function, `index = hash(key) % capacity`. Two different keys can land on the same index — that is a **collision**. There are two standard strategies.
+
+### 1. Separate chaining
+Each bucket holds a small list (or linked list) of entries. On collision, the new entry is appended to that bucket's list. Lookup hashes to the bucket, then scans the list comparing keys.
+
+- Simple, tolerates high load factors, but pointer chasing hurts cache locality.
+- Worst case O(n) per operation if everything collides.
+
+### 2. Open addressing
+All entries live in the array itself. On collision, probe for the next free slot using a fixed sequence:
+
+- **Linear probing**: `(i + 1) % cap`, `(i + 2) % cap`, … — fast, but causes clustering.
+- **Quadratic probing**: `(i + k²) % cap` — reduces clustering.
+- **Double hashing**: `(i + k·hash2(key)) % cap` — best spread.
+
+Deletion needs tombstones (a "deleted" marker) so probe chains aren't broken. Load factor must stay below ~0.7 or probing degrades badly; resize (rehash all entries into a larger array) when it is exceeded.
+
+### Small example (separate chaining, capacity 8)
+
+Keys: `"cat"`, `"dog"`, `"bird"`, `"fish"`. Suppose `hash(k) % 8` gives:
+
+| key | index |
+|-----|-------|
+| cat | 2 |
+| dog | 5 |
+| bird | 2 |
+| fish | 5 |
+
+Buckets after insertion:
+
+```
+0: []
+1: []
+2: [cat, bird]
+3: []
+4: []
+5: [dog, fish]
+6: []
+7: []
+```
+
+`get("bird")` → hash to 2 → scan `[cat, bird]` → match on `"bird"`. `get("cow")` → hash to 2 → scan → no match → not found.
+
+### Minimal implementation
+
+```python
+class HashTable:
+    def __init__(self, cap=8):
+        self.cap = cap
+        self.buckets = [[] for _ in range(cap)]
+        self.size = 0
+
+    def _idx(self, key):
+        return hash(key) % self.cap
+
+    def put(self, key, val):
+        b = self.buckets[self._idx(key)]
+        for i, (k, _) in enumerate(b):
+            if k == key:
+                b[i] = (key, val)
+                return
+        b.append((key, val))
+        self.size += 1
+        if self.size / self.cap > 0.75:
+            self._resize()
+
+    def get(self, key):
+        for k, v in self.buckets[self._idx(key)]:
+            if k == key:
+                return v
+        raise KeyError(key)
+
+    def _resize(self):
+        old = self.buckets
+        self.cap *= 2
+        self.buckets = [[] for _ in range(self.cap)]
+        self.size = 0
+        for b in old:
+            for k, v in b:
+                self.put(k, v)
+```
+
+Average-case cost is O(1) per operation; the resize keeps the load factor bounded so that stays true.

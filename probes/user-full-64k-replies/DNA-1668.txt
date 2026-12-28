@@ -1,0 +1,118 @@
+## 美国签证 221(g) 行政审理 / 补件暂缓：申诉与推进路径
+
+先明确一点：大使馆说"信息不够全面、暂缓办理"，在签证实务里通常对应 **INA 221(g)**（拒签条款，但属于"暂缓/补件"而非最终拒签）。这类案子**没有正式的"申诉"程序**——你不能向国务院提交一份"申诉书"要求推翻。真正有效的动作是：**补件 → 催办 → 若长期无果再走国会/律师渠道**。下面按顺序给全。
+
+---
+
+### 一、先读懂你收到的那封信
+
+打开大使馆邮件/信函，找到这几个字段，它们决定你走哪条路：
+
+| 信上写的 | 含义 | 你要做的 |
+|---|---|---|
+| "Please provide the following documents…" + 清单 | 补件（221(g) 补材料） | 按清单一次性补齐，走指定提交渠道 |
+| "Your application requires additional administrative processing" | 行政审理（AP），无补件清单 | 等，同时可催办；不要重复交材料 |
+| "under section 221(g)… does not overcome the presumption of immigrant intent" | 非移民倾向未克服 | 补强国内约束力材料（工作、房产、家庭、行程） |
+| "refused under 221(g)" 但附补件说明 | 技术性拒签，可补件重开 | 补件后案件会重新审理，不是终局 |
+
+**关键判断**：信里有没有给你**补件清单**和**提交方式**（邮箱 / 中信银行 / 预约系统上传）。有清单 = 补件；没清单 = 纯 AP。两者处理方式不同。
+
+---
+
+### 二、补件：一次性交全（最核心的一步）
+
+如果信里有清单，**不要分次交、不要漏项**。常见清单与对应材料：
+
+1. **护照**（若被收走则无需再交）
+2. **DS-160 确认页**（确认信息与最新情况一致；如信息有变，重新填一份并带新确认号）
+3. **照片**（51×51mm，白底，6 个月内）
+4. **邀请函 / 行程单 / 酒店预订**（B1/B2）
+5. **在职证明 + 准假信 + 近 6 个月工资流水**（证明国内约束力）
+6. **资产证明**：房产证、存款证明、车辆登记
+7. **家庭关系证明**：户口本、结婚证、子女在读证明
+8. **过往赴美记录**：旧签证页、出入境章
+9. **F/J 类**：I-20 / DS-2019、SEVIS 缴费收据、录取信、资金担保证明
+10. **H/L 类**：I-797、雇主信、LCA
+
+**提交方式按信上指定的来**，常见三种：
+- 邮件回复（把材料扫描成 PDF，文件名用 `PassportNumber_DocumentName.pdf`，单封邮件控制在 10MB 内，超大用网盘链接并注明有效期）
+- 中信银行网点代传递（带护照 + 221(g) 信 + 材料）
+- 预约系统内上传（部分使馆支持）
+
+**补件后**：案件状态在 CEAC 上会从 `Refused` 变回 `Administrative Processing`，再变 `Issued`。补件本身不收费。
+
+---
+
+### 三、催办：补件后多久可以催
+
+- 补件后 **至少等 4 周**再催，否则无意义。
+- 催办渠道（按优先级）：
+  1. **CEAC 状态查询**：`https://ceac.state.gov/CEACStatTracker/Status.aspx`，输入 DS-160 确认号，看是否 `Issued`。
+  2. **使馆签证处邮件**：用你申请时留的邮箱，主题写 `Case Inquiry – [护照号] – 221(g) Follow-up`，正文给：姓名、护照号、DS-160 号、面签日期、补件提交日期、当前状态截图。
+  3. **预约系统内的"反馈/咨询"入口**（如 CGI/ustraveldocs 账户里的 Contact Us）。
+  4. **电话**：按你所在领区拨打使馆签证咨询电话（北京/上海/广州/沈阳/成都各不同），报护照号查询。
+
+**催办信模板**（直接改字段用）：
+
+```
+Subject: Case Inquiry – [PASSPORT NO.] – 221(g) Administrative Processing Follow-up
+
+Dear Visa Officer,
+
+I am writing to follow up on my nonimmigrant visa application.
+
+Name: [FULL NAME]
+Passport No.: [PASSPORT NO.]
+DS-160 Confirmation No.: [AA00XXXXXX]
+Visa Class: [B1/B2 / F1 / H1B ...]
+Interview Date: [YYYY-MM-DD]
+221(g) Letter Received: [YYYY-MM-DD]
+Documents Submitted: [YYYY-MM-DD] via [email / CITIC / portal]
+
+Current CEAC status: [Administrative Processing / Refused]
+It has been [N] weeks since submission. Could you kindly advise whether any
+additional information is required from me, or the expected timeframe?
+
+Thank you for your time.
+
+Sincerely,
+[NAME]
+[PHONE]
+[EMAIL]
+```
+
+---
+
+### 四、如果长期无果（超过 60–90 天）
+
+221(g) 行政审理没有法定时限，但超过 60 天可以升级：
+
+1. **联系国会议员办公室（Congressional Inquiry）**——这是最有效的非诉讼渠道。找到你**居住地**的联邦众议员或参议员，在其官网填 "Casework / Help with a Federal Agency" 表单，授权他们向国务院查询。需要签一份隐私授权书（Privacy Release Form）。议员办公室会向国务院签证办公室发 inquiry，通常 2–4 周有回音。
+2. **聘请移民律师**发律师函（Attorney Letter）给使馆，说明案件超期、请求处理或说明理由。律师函对 AP 超期有一定推动力，但不保证。
+3. **国务院签证办公室**：`CA/VO/L/A` 不直接对个人开放，但议员渠道会触达。
+4. **极端情况**：若涉及安全审查（Security Advisory Opinion, SAO）且超期极长，可考虑 **Mandamus（履职之诉）**——在联邦地区法院起诉国务院要求限期处理。这是最后手段，需律师，费用数千美元，且只适用于"无理拖延"，不保证胜诉。
+
+---
+
+### 五、几个必须避开的坑
+
+- **不要重复面签**：221(g) 未结案前重新预约面签，可能被要求先结案，白花钱。
+- **不要伪造材料**：一旦发现虚假材料，会触发 **INA 212(a)(6)(C)(i)** 永久不可入境，比暂缓严重得多。
+- **不要频繁催办**：同一案件 4 周内多次催办会被归入低优先级。
+- **DS-160 信息要一致**：补件材料与 DS-160 冲突（如工作单位、行程日期）是常见二次暂缓原因。
+- **护照被收走期间**：如需用护照，可向使馆申请借出（Passport Retrieval），但会延长审理。
+
+---
+
+### 六、你的行动清单（按天排）
+
+| 时间 | 动作 |
+|---|---|
+| 今天 | 读信，确认是"补件"还是"纯 AP"；记下清单与提交方式 |
+| 1–3 天 | 按清单备齐材料，扫描成 PDF，命名规范 |
+| 3–5 天 | 按指定渠道一次性提交，保留提交凭证/截图 |
+| 提交后 4 周 | 查 CEAC；仍 AP 则发催办邮件 |
+| 提交后 8 周 | 仍无进展 → 联系居住地国会议员办公室 |
+| 提交后 90 天+ | 评估律师函 / Mandamus |
+
+**一句话结论**：没有"申诉"这个按钮；正确路径是 **按 221(g) 信一次性补件 → 4 周后催办 → 60 天无果走议员渠道 → 极端情况律师/履职之诉**。补件质量（材料齐全、与 DS-160 一致、证明国内约束力）决定 90% 的结果。

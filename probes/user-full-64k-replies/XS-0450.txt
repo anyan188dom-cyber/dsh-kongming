@@ -1,0 +1,40 @@
+## Gandalf 的婚姻状况
+
+**未婚（无配偶）。** 甘道夫（Gandalf，迈雅名 Olórin）在托尔金正典中没有任何婚姻或配偶记录——他是迈雅（Maia），以 Istari（巫师）之身被派往中土，其使命是引导而非定居成家。托尔金笔下所有 Istari（甘道夫、萨鲁曼、拉达加斯特等）均无配偶、无子女、无家族谱系。
+
+**依据与字段提取：**
+
+| 字段 | 值 | 来源 |
+|---|---|---|
+| 姓名 | Gandalf / Olórin / Mithrandir / 灰袍、白袍 | 《The Silmarillion》《The Lord of the Rings》 |
+| 种族 | Maia（Istari） | 《The Silmarillion》"Of the Maiar" |
+| 婚姻状况 | 未婚，无配偶 | 正典无任何配偶记载 |
+| 子女 | 无 | 同上 |
+| 亲属 | 无（迈雅无血缘家族） | 同上 |
+| 已知关系 | 与 Shadowfax（马）、Pippin、Frodo、Aragorn 等为同伴/友人关系，非亲属 | 《The Lord of the Rings》 |
+
+**交叉验证判据：**
+- 《The Silmarillion》"Valaquenta / Of the Maiar" 记载 Olórin 为 Manwë 与 Varda 座下迈雅，未提配偶。
+- 《The Lord of the Rings》全三卷及附录 A–F 无任何 Gandalf 配偶、婚配或后代记载。
+- 《Unfinished Tales》"The Istari" 述及五巫来中土的使命与形貌，同样无婚姻信息。
+- 置信度：**高**（正典文本一致，无相反记载）。
+
+**导出格式（JSON）：**
+
+```json
+{
+  "name": "Gandalf",
+  "aliases": ["Olórin", "Mithrandir", "Greyhame", "Stormcrow", "Láthspell", "the Grey", "the White"],
+  "race": "Maia (Istari)",
+  "marital_status": "unmarried",
+  "spouse": null,
+  "children": [],
+  "family": null,
+  "confidence": "high",
+  "sources": [
+    "The Silmarillion — Valaquenta: Of the Maiar",
+    "The Lord of the Rings (3 vols. + Appendices A–F)",
+    "Unfinished Tales — The Istari"
+  ]
+}
+```

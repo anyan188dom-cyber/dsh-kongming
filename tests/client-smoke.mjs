@@ -1,0 +1,11 @@
+let captured=null;
+globalThis.window={__ModuleLoader__:{load(m){captured=m;}}};
+const React={createElement(){return {};},useState(v){return [v,()=>{}];},useEffect(){},useCallback(f){return f;},useRef(v){return {current:v};}};
+await import(new URL("../client.js", import.meta.url).href);
+console.log("loader got id:", captured && captured.id);
+const mod=captured.factory((n)=>{ if(n==="react") return React; throw new Error("unexpected require "+n); });
+console.log("module keys:", Object.keys(mod).join(","));
+let registered=[];
+const ctx={effect(fn){return fn();},slots:{inject(name,cb){return cb();},register(def,comp){registered.push(def);return ()=>{};}}};
+mod.apply(ctx);
+console.log("registered slots:", registered.map(r=>r.name+":"+(r.key||r.id)).join(", "));

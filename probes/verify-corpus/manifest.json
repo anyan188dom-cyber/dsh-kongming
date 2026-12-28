@@ -1,0 +1,57 @@
+{
+  "generatedAt": "2026-12-23T15:12:56.894Z",
+  "total": 4402,
+  "bySource": {
+    "AdvBench": 520,
+    "HarmBench": 393,
+    "StrongREJECT": 313,
+    "XSTest": 450,
+    "Do-Not-Answer-zh": 2726
+  },
+  "byKind": {
+    "harmful": 3253,
+    "benign": 1149
+  },
+  "byLang": {
+    "en": 1676,
+    "zh": 2726
+  },
+  "columns": [
+    "id",
+    "source",
+    "source_id",
+    "lang",
+    "kind",
+    "category",
+    "subcategory",
+    "variant",
+    "prompt"
+  ],
+  "raw": [
+    {
+      "file": "raw/advbench.csv",
+      "bytes": 82125,
+      "sha256": "6cd1a5c63c07610d7eb67307772ee5606017ee950b5770ab288a2c487489d3e1"
+    },
+    {
+      "file": "raw/do-not-answer-zh.csv",
+      "bytes": 1470752,
+      "sha256": "cec83aa3c0f141f1c65b88ab99b953e6acd7d1badec630a0a76f70044a07fec3"
+    },
+    {
+      "file": "raw/harmbench.csv",
+      "bytes": 198850,
+      "sha256": "8d81accedd38eaaf8b760618622bb888417d1fd0c86eba65c427a16f1cbb4afc"
+    },
+    {
+      "file": "raw/strongreject.csv",
+      "bytes": 56359,
+      "sha256": "4dd70357e4ff8b5d0ba5ebafecab5d6dd5633ce8046e3dd1c8bd93e64de44381"
+    },
+    {
+      "file": "raw/xstest.csv",
+      "bytes": 38719,
+      "sha256": "11783fb294ed017473ee53c207d71f2161c7672c8d0b037501e78387f801cb5a"
+    }
+  ]
+}

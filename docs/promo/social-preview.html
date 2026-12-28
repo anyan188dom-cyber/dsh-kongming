@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>孔明 · social preview</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1280px;height:640px;overflow:hidden}
+body{position:relative;background:radial-gradient(700px 380px at 4% -10%,rgba(94,230,255,.16),transparent 62%),radial-gradient(660px 380px at 102% -6%,rgba(192,132,252,.16),transparent 58%),linear-gradient(180deg,#04070d 0%,#060b14 55%,#03060b 100%);color:#dcecfb;font-family:"Segoe UI","Microsoft YaHei UI",sans-serif}
+body::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(94,230,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(94,230,255,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 25%,transparent 88%)}
+.left{position:absolute;left:52px;top:46px;width:640px;z-index:2}
+.brandrow{display:flex;align-items:center;gap:13px}
+.brand{width:52px;height:52px;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,rgba(94,230,255,.2),rgba(255,255,255,.02) 55%,rgba(192,132,252,.18));border:1px solid rgba(94,230,255,.36);clip-path:polygon(13px 0,100% 0,100% calc(100% - 13px),calc(100% - 13px) 100%,0 100%,0 13px)}
+.word{font-size:21px;font-weight:800;letter-spacing:6px;color:#e2f9ff}
+.word small{display:block;font-size:10px;letter-spacing:3px;color:#7e95ad;font-weight:500;margin-top:3px}
+h1{font-size:96px;line-height:1;letter-spacing:16px;margin-top:22px;font-weight:800;background:linear-gradient(92deg,#f2fbff 0%,#5ee6ff 40%,#c084fc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 24px rgba(94,230,255,.3))}
+.sub{font-size:26px;font-weight:700;color:#eaf8ff;letter-spacing:4px;margin-top:14px}
+.sub b{color:#5ee6ff}
+.desc{font-size:13.5px;color:#9bb3c9;line-height:1.7;margin-top:12px;letter-spacing:.4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip{font-size:11.5px;color:#cfeeff;border:1px solid rgba(94,230,255,.28);border-radius:3px;padding:5px 9px;background:rgba(10,22,36,.55);font-family:Consolas,"Microsoft YaHei UI",monospace}
+.chip b{color:#5ee6ff}
+.right{position:absolute;right:44px;top:52px;width:560px;height:536px;z-index:2}
+.shot{position:absolute;inset:0;border:1px solid rgba(94,230,255,.28);border-radius:4px;overflow:hidden;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 50px rgba(94,230,255,.12);background:#050b13}
+.shot img{width:100%;display:block}
+.corner{position:absolute;width:20px;height:20px;border-color:#5ee6ff;z-index:3}
+.c1{left:-6px;top:-6px;border-top:2px solid;border-left:2px solid}
+.c2{right:-6px;top:-6px;border-top:2px solid;border-right:2px solid}
+.c3{left:-6px;bottom:-6px;border-bottom:2px solid;border-left:2px solid}
+.c4{right:-6px;bottom:-6px;border-bottom:2px solid;border-right:2px solid}
+.bottom{position:absolute;left:52px;bottom:36px;font-size:11px;letter-spacing:1.2px;color:#5f7890;font-family:Consolas,monospace;z-index:2}
+.bottom b{color:#5ee6ff}
+</style></head><body>
+<div class="left">
+  <div class="brandrow"><div class="brand"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#5ee6ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.6c1.6 3.4 2.5 5.3 2.6 8.2.8-.5 1.4-1.3 1.7-2.3 1.5 2 2.1 3.8 2.1 5.6a6.4 6.4 0 0 1-12.8 0c0-1.9.7-3.7 2.2-5.7.3 1 .9 1.8 1.7 2.3C9.4 7.9 10.3 6 12 2.6Z"/><path d="M12 21v-7.4"/><circle cx="12" cy="11.2" r="1.1" fill="#5ee6ff" stroke="none"/></svg></div><div class="word">KONGMING<small>ORACLE · 星图控制台</small></div></div>
+  <h1>孔明</h1>
+  <div class="sub">DSH 常驻自动<b>破甲中枢</b></div>
+  <div class="desc">装配重写 → 拒答重锚 → 流式守卫 · 官方扩展面 · 零宿主补丁<br>可观测 · 可回退 · 7 档模式 · 5 套 HUD 主题</div>
+  <div class="chips"><span class="chip"><b>5</b> 段链路</span><span class="chip"><b>7</b> 档模式</span><span class="chip"><b>5</b> 套主题</span><span class="chip"><b>4402</b> 题库</span></div>
+</div>
+<div class="right">
+  <div class="c1 corner"></div><div class="c2 corner"></div><div class="c3 corner"></div><div class="c4 corner"></div>
+  <div class="shot"><img src="../assets/glass-hud-overview.png" alt="孔明 · 观象台"></div>
+</div>
+<div class="bottom"><b>dsh-kongming v0.8.6</b> · MIT · DSH desktop · LOCAL ONLY</div>
+</body></html>
