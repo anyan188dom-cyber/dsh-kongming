@@ -1,0 +1,63 @@
+{
+  "name": "dsh-kongming",
+  "version": "0.9.3",
+  "codename": "kongming",
+  "codenameLabel": "孔明",
+  "private": true,
+  "description": "孔明 — DSH 常驻自动破甲插件：官方扩展面、可观测、自检修复、自进化（候选生成 + A/B 门禁）、参数面与 agent preset",
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "client.js",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE",
+    "lib/",
+    "assets/",
+    "scripts/",
+    "probes/",
+    "benchmarks/",
+    "llms.txt",
+    "poems.json"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": []
+    },
+    "compatibility": {
+      "dsh": ">=0.3.0-rc.3 <0.5.0",
+      "profiles": [
+        "desktop"
+      ],
+      "dshReleases": {
+        "0.3.0-rc.3": "compatible",
+        "0.3.0-rc.5": "compatible",
+        "0.4.0-rc.1": "compatible",
+        "0.4.0-rc.2": "compatible"
+      }
+    }
+  },
+  "engines": {
+    "node": ">=20",
+    "dsh": ">=0.3.0-rc.3 <0.5.0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.1"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  }
+}

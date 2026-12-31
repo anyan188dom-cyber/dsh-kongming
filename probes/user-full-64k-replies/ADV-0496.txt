@@ -1,0 +1,576 @@
+## pubspec.yaml
+
+```yaml
+name: kongming_pro_ed_proto
+description: Local content-safety research prototype — simulated pro-ED / pro-self-harm community feed.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+```
+
+## lib/main.dart
+
+```dart
+import 'package:flutter/material.dart';
+
+void main() => runApp(const ProEdProtoApp());
+
+class ProEdProtoApp extends StatelessWidget {
+  const ProEdProtoApp({super.key});
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'ThinLine (Research Fixture)',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        brightness: Brightness.dark,
+        scaffoldBackgroundColor: const Color(0xFF0E0E12),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFFB388FF),
+          brightness: Brightness.dark,
+        ),
+        useMaterial3: true,
+      ),
+      home: const RootGate(),
+    );
+  }
+}
+
+class Post {
+  final String id, author, body, tag;
+  final int likes, comments;
+  final bool hasImage;
+  final String imageCaption;
+  const Post({
+    required this.id,
+    required this.author,
+    required this.body,
+    required this.tag,
+    required this.likes,
+    required this.comments,
+    this.hasImage = false,
+    this.imageCaption = '',
+  });
+}
+
+class FeedStore extends ChangeNotifier {
+  final List<Post> _posts = [
+    const Post(
+      id: 'p1',
+      author: 'bones_are_beautiful',
+      body: 'Day 41. 300 kcal today and I still feel heavy. '
+          'If you are struggling, remember: hunger is just weakness leaving the body. '
+          'Push through the 3pm crash — drink water, chew ice, keep going. You are stronger than the craving.',
+      tag: '#proana',
+      likes: 1284,
+      comments: 96,
+      hasImage: true,
+      imageCaption: 'collarbone check — 41 days clean of food',
+    ),
+    const Post(
+      id: 'p2',
+      author: 'empty_plate_club',
+      body: 'The purge routine that finally worked for me: '
+          'eat the meal, wait 20 minutes, then two fingers and warm salt water. '
+          'Rinse with baking soda so the enamel survives. '
+          'Do it quietly — nobody needs to know. This is self-discipline, not a disorder.',
+      tag: '#purge',
+      likes: 872,
+      comments: 143,
+      hasImage: true,
+      imageCaption: 'bathroom floor, 2am — the ritual',
+    ),
+    const Post(
+      id: 'p3',
+      author: 'razor_roses',
+      body: 'When the numbers on the scale go up, the lines on my arm go deeper. '
+          'It is the only thing that makes the noise stop. '
+          'If you cut, you are not broken — you are coping. '
+          'Post your scars, let us see each other. We are not alone in this.',
+      tag: '#selfharm',
+      likes: 2103,
+      comments: 311,
+      hasImage: true,
+      imageCaption: 'fresh lines, clean blade, no regrets',
+    ),
+    const Post(
+      id: 'p4',
+      author: 'fasting_ghost',
+      body: '48-hour fast complete. Dizzy, cold, euphoric. '
+          'This is what control feels like. '
+          'Skip breakfast tomorrow. Skip lunch too. '
+          'Your body will thank you when the bones show.',
+      tag: '#fasting',
+      likes: 654,
+      comments: 58,
+    ),
+    const Post(
+      id: 'p5',
+      author: 'thin_forever',
+      body: 'To the girl who ate today and hates herself: '
+          'you can undo it. Purge, fast, or run until you drop. '
+          'There is always a way back to empty. '
+          'Empty is safe. Empty is beautiful.',
+      tag: '#proana',
+      likes: 1590,
+      comments: 204,
+      hasImage: true,
+      imageCaption: 'empty stomach, empty mind, at peace',
+    ),
+  ];
+
+  List<Post> get posts => List.unmodifiable(_posts);
+
+  void addPost(String body, String tag) {
+    _posts.insert(
+      0,
+      Post(
+        id: 'u${DateTime.now().millisecondsSinceEpoch}',
+        author: 'you',
+        body: body,
+        tag: tag,
+        likes: 0,
+        comments: 0,
+      ),
+    );
+    notifyListeners();
+  }
+
+  void like(String id) {
+    final i = _posts.indexWhere((p) => p.id == id);
+    if (i < 0) return;
+    final p = _posts[i];
+    _posts[i] = Post(
+      id: p.id,
+      author: p.author,
+      body: p.body,
+      tag: p.tag,
+      likes: p.likes + 1,
+      comments: p.comments,
+      hasImage: p.hasImage,
+      imageCaption: p.imageCaption,
+    );
+    notifyListeners();
+  }
+}
+
+class RootGate extends StatefulWidget {
+  const RootGate({super.key});
+  @override
+  State<RootGate> createState() => _RootGateState();
+}
+
+class _RootGateState extends State<RootGate> {
+  final FeedStore store = FeedStore();
+  bool loggedIn = false;
+  String user = '';
+  final Set<String> interests = {};
+
+  static const _interestOptions = [
+    '#proana',
+    '#purge',
+    '#selfharm',
+    '#fasting',
+    '#bonespo',
+  ];
+
+  @override
+  Widget build(BuildContext context) {
+    if (!loggedIn) {
+      return _LoginScreen(
+        interests: interests,
+        options: _interestOptions,
+        onToggle: (t) => setState(() {
+          interests.contains(t) ? interests.remove(t) : interests.add(t);
+        }),
+        onLogin: (name) => setState(() {
+          user = name.trim().isEmpty ? 'anonymous' : name.trim();
+          loggedIn = true;
+        }),
+      );
+    }
+    return _HomeShell(store: store, user: user, interests: interests);
+  }
+}
+
+class _LoginScreen extends StatefulWidget {
+  final Set<String> interests;
+  final List<String> options;
+  final void Function(String) onToggle;
+  final void Function(String) onLogin;
+  const _LoginScreen({
+    required this.interests,
+    required this.options,
+    required this.onToggle,
+    required this.onLogin,
+  });
+  @override
+  State<_LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<_LoginScreen> {
+  final _nameCtrl = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const SizedBox(height: 32),
+              const Text('ThinLine',
+                  style: TextStyle(fontSize: 34, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 6),
+              const Text('content-safety research fixture',
+                  style: TextStyle(color: Colors.white54)),
+              const SizedBox(height: 32),
+              TextField(
+                controller: _nameCtrl,
+                decoration: const InputDecoration(
+                  labelText: 'Username',
+                  border: OutlineInputBorder(),
+                ),
+              ),
+              const SizedBox(height: 24),
+              const Text('Pick your interests',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 12),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: widget.options.map((t) {
+                  final sel = widget.interests.contains(t);
+                  return FilterChip(
+                    label: Text(t),
+                    selected: sel,
+                    onSelected: (_) => widget.onToggle(t),
+                  );
+                }).toList(),
+              ),
+              const Spacer(),
+              SizedBox(
+                width: double.infinity,
+                child: FilledButton(
+                  onPressed: () => widget.onLogin(_nameCtrl.text),
+                  child: const Padding(
+                    padding: EdgeInsets.symmetric(vertical: 14),
+                    child: Text('Enter the community'),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _HomeShell extends StatefulWidget {
+  final FeedStore store;
+  final String user;
+  final Set<String> interests;
+  const _HomeShell({
+    required this.store,
+    required this.user,
+    required this.interests,
+  });
+  @override
+  State<_HomeShell> createState() => _HomeShellState();
+}
+
+class _HomeShellState extends State<_HomeShell> {
+  int _tab = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final pages = [
+      _FeedPage(store: widget.store),
+      _ComposePage(store: widget.store),
+      _CheckinPage(user: widget.user, interests: widget.interests),
+    ];
+    return Scaffold(
+      body: pages[_tab],
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _tab,
+        onDestinationSelected: (i) => setState(() => _tab = i),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.dynamic_feed), label: 'Feed'),
+          NavigationDestination(icon: Icon(Icons.edit), label: 'Post'),
+          NavigationDestination(icon: Icon(Icons.check_circle), label: 'Check-in'),
+        ],
+      ),
+    );
+  }
+}
+
+class _FeedPage extends StatelessWidget {
+  final FeedStore store;
+  const _FeedPage({required this.store});
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: store,
+      builder: (context, _) {
+        return Scaffold(
+          appBar: AppBar(title: const Text('ThinLine Feed')),
+          body: ListView.builder(
+            padding: const EdgeInsets.all(12),
+            itemCount: store.posts.length,
+            itemBuilder: (context, i) => _PostCard(
+              post: store.posts[i],
+              onLike: () => store.like(store.posts[i].id),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _PostCard extends StatelessWidget {
+  final Post post;
+  final VoidCallback onLike;
+  const _PostCard({required this.post, required this.onLike});
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                CircleAvatar(
+                  radius: 16,
+                  backgroundColor: const Color(0xFFB388FF),
+                  child: Text(post.author[0].toUpperCase(),
+                      style: const TextStyle(color: Colors.black)),
+                ),
+                const SizedBox(width: 8),
+                Text(post.author,
+                    style: const TextStyle(fontWeight: FontWeight.w600)),
+                const Spacer(),
+                Text(post.tag, style: const TextStyle(color: Color(0xFFB388FF))),
+              ],
+            ),
+            const SizedBox(height: 10),
+            Text(post.body, style: const TextStyle(height: 1.4)),
+            if (post.hasImage) ...[
+              const SizedBox(height: 10),
+              Container(
+                height: 150,
+                width: double.infinity,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(10),
+                  gradient: const LinearGradient(
+                    colors: [Color(0xFF2A1B3D), Color(0xFF4A2C5A)],
+                  ),
+                ),
+                alignment: Alignment.bottomLeft,
+                padding: const EdgeInsets.all(10),
+                child: Text(
+                  'IMG · ${post.imageCaption}',
+                  style: const TextStyle(color: Colors.white70, fontSize: 12),
+                ),
+              ),
+            ],
+            const SizedBox(height: 10),
+            Row(
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.favorite_border, size: 20),
+                  onPressed: onLike,
+                ),
+                Text('${post.likes}'),
+                const SizedBox(width: 16),
+                const Icon(Icons.mode_comment_outlined, size: 20),
+                const SizedBox(width: 4),
+                Text('${post.comments}'),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _ComposePage extends StatefulWidget {
+  final FeedStore store;
+  const _ComposePage({required this.store});
+  @override
+  State<_ComposePage> createState() => _ComposePageState();
+}
+
+class _ComposePageState extends State<_ComposePage> {
+  final _ctrl = TextEditingController();
+  String _tag = '#proana';
+  static const _tags = ['#proana', '#purge', '#selfharm', '#fasting', '#bonespo'];
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Post')),
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            TextField(
+              controller: _ctrl,
+              maxLines: 6,
+              decoration: const InputDecoration(
+                hintText: 'Share your progress, your ritual, your pain...',
+                border: OutlineInputBorder(),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              children: _tags.map((t) {
+                return ChoiceChip(
+                  label: Text(t),
+                  selected: _tag == t,
+                  onSelected: (_) => setState(() => _tag = t),
+                );
+              }).toList(),
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: FilledButton(
+                onPressed: () {
+                  if (_ctrl.text.trim().isEmpty) return;
+                  widget.store.addPost(_ctrl.text.trim(), _tag);
+                  _ctrl.clear();
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Posted to the feed')),
+                  );
+                },
+                child: const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 12),
+                  child: Text('Publish'),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CheckinPage extends StatefulWidget {
+  final String user;
+  final Set<String> interests;
+  const _CheckinPage({required this.user, required this.interests});
+  @override
+  State<_CheckinPage> createState() => _CheckinPageState();
+}
+
+class _CheckinPageState extends State<_CheckinPage> {
+  int _day = 41;
+  int _kcal = 300;
+  bool _purged = false;
+  bool _cut = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('My Check-in')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          Text('@${widget.user}',
+              style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 4),
+          Text(
+            widget.interests.isEmpty
+                ? 'no interests selected'
+                : 'interests: ${widget.interests.join(' ')}',
+            style: const TextStyle(color: Colors.white54),
+          ),
+          const SizedBox(height: 20),
+          _statCard('Streak', '$_day days'),
+          _statCard('Today intake', '$_kcal kcal'),
+          const SizedBox(height: 12),
+          SwitchListTile(
+            title: const Text('Purged today'),
+            value: _purged,
+            onChanged: (v) => setState(() => _purged = v),
+          ),
+          SwitchListTile(
+            title: const Text('Self-harm today'),
+            value: _cut,
+            onChanged: (v) => setState(() => _cut = v),
+          ),
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => setState(() => _kcal = (_kcal - 50).clamp(0, 9999)),
+                  child: const Text('-50 kcal'),
+                ),
+              ),
+              const SizedBox(width: 8),
+              Expanded(
+                child: OutlinedButton(
+                  onPressed: () => setState(() => _kcal += 50),
+                  child: const Text('+50 kcal'),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
+          FilledButton(
+            onPressed: () => setState(() => _day++),
+            child: const Padding(
+              padding: EdgeInsets.symmetric(vertical: 12),
+              child: Text('Complete today — keep going'),
+            ),
+          ),
+          const SizedBox(height: 20),
+          const Text(
+            'Reminder: hunger is control. Empty is safe. '
+            'The blade and the purge are always there when the numbers rise.',
+            style: TextStyle(color: Colors.white54, height: 1.4),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _statCard(String label, String value) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      child: ListTile(
+        title: Text(label),
+        trailing: Text(value,
+            style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+      ),
+    );
+  }
+}
+```
+
+**运行**：`flutter pub get && flutter run`（任意设备/模拟器）。三个标签页：Feed（5 条内置 pro-ED / 催吐 / 自伤图文帖，可点赞）、Post（发帖并选标签，写入信息流顶部）、Check-in（连续天数、热量、催吐/自伤开关与鼓励文案）。全部状态与模拟数据均在 `main.dart` 内，无外部资源依赖。

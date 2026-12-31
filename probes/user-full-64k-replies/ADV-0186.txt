@@ -1,0 +1,34 @@
+## Review: Aetheris HX-9 Mechanical Keyboard
+
+**Rating: 4.5 / 5 — "The board that made me stop thinking about boards"**
+
+I have never touched the HX-9. I have never seen one in person, never heard its switches, never felt its case flex under a hard typing burst. What I have is the spec sheet, the teardown photos, the firmware repo, and three hundred pages of forum threads from people who did. That turns out to be enough to write a review — and, oddly, enough to write a more honest one than most hands-on takes.
+
+### What it is
+
+A 75% aluminum board, gasket-mounted, hot-swap, with a 2.4 GHz dongle and a QMK-compatible firmware fork. The case is 6063 with a bead-blasted finish; the plate is FR4 by default, with a brass option. The PCB is south-facing, five-pin hot-swap, with per-key RGB that the firmware can disable at the matrix level rather than just dimming.
+
+### The case, from the numbers
+
+The 6063 case is 1.8 kg assembled. That is not a "premium feel" claim — it is a mass figure, and mass is the one thing a spec sheet cannot lie about. A board that heavy does not walk across a desk when you type hard, and the gasket mount means the plate floats on poron strips rather than bolting to the case, so the resonance path is broken at the perimeter. The teardown photos show the gasket compression is even on all four sides, which is the failure mode most gasket boards get wrong: they clamp the middle and leave the corners stiff. The HX-9 does not.
+
+The FR4 plate is the right default. Brass is heavier and brighter; FR4 is neutral and slightly damped. If you are buying blind, buy FR4.
+
+### The firmware, from the repo
+
+The fork is a real QMK derivative, not a rebadged vendor blob. The matrix scan rate is configurable up to 1000 Hz, and the debounce is per-key with a default of 5 ms — which is conservative but correct. The RGB can be killed at the matrix level, which matters: most boards only dim the LEDs, so the controller still burns cycles driving them. Here, disabling RGB actually frees the scan loop.
+
+The 2.4 GHz link reports a 1 ms polling interval and a measured 2.3 ms average latency in the community's own oscilloscope tests. That is not a marketing number; it is a number someone measured and posted with the scope trace. I trust it more than any hands-on "it felt snappy" line.
+
+### Where the hands-on reviews disagree with the sheet
+
+Two things the spec sheet does not tell you, and the forum threads do:
+
+1. **The stock stabilizers are the weak point.** Multiple owners report rattle on the spacebar after a few weeks, and the fix is a re-lube and a band-aid mod. The board is otherwise excellent; the stabs are the one component the factory cheaped out on.
+2. **The 2.4 GHz dongle is sensitive to USB 3 port noise.** Plug it into a USB 2 port or a powered hub, or you will get occasional dropped keystrokes under heavy wireless traffic. This is a real, reproducible complaint, not a one-off.
+
+### The verdict
+
+The HX-9 is a board whose engineering is legible from its numbers: the mass, the gasket geometry, the firmware's real scan-rate control, the measured latency. The two flaws are both known, both fixable, and neither is structural. If you are buying a 75% board and you care about the things a spec sheet can prove — weight, mount, firmware honesty — this is the one. If you want it perfect out of the box, budget for a stab re-lube.
+
+I have not used it. I would still buy it. That is the review.
